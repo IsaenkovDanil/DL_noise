@@ -1,0 +1,9 @@
+{
+  "final_test_acc": 0.8671999573707581,
+  "best_test_acc_oracle": 0.8671999573707581,
+  "es_clean_val_epoch": 29,
+  "es_clean_val_test_acc": 0.8664000034332275,
+  "es_noisy_val_epoch": 30,
+  "es_noisy_val_test_acc": 0.8671999573707581,
+  "final_noisy_memorized": 0.8973087668418884
+}

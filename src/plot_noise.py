@@ -25,6 +25,7 @@ def main():
     p.add_argument("--runs", default="results/runs")
     p.add_argument("--seed", type=int, default=0)
     p.add_argument("--out-dir", default="results")
+    p.add_argument("--dpi", type=int, default=120)
     args = p.parse_args()
 
     runs = load_runs(args.runs, args.seed)
@@ -64,7 +65,7 @@ def main():
         ax.grid(alpha=0.3)
     axes[0][0].legend(fontsize=7)
     plt.tight_layout()
-    plt.savefig(Path(args.out_dir) / "stage2_memorization.png", dpi=120)
+    plt.savefig(Path(args.out_dir) / "stage2_memorization.png", dpi=args.dpi)
 
 
 if __name__ == "__main__":

@@ -9,10 +9,15 @@ def main():
     p = argparse.ArgumentParser()
     p.add_argument("run")
     p.add_argument("--out", required=True)
+    p.add_argument("--vertical", action="store_true")
+    p.add_argument("--dpi", type=int, default=120)
     args = p.parse_args()
 
     log = pd.read_csv(Path(args.run) / "log.csv")
-    fig, axes = plt.subplots(1, 3, figsize=(15, 4))
+    if args.vertical:
+        fig, axes = plt.subplots(3, 1, figsize=(5.6, 7.4), sharex=True)
+    else:
+        fig, axes = plt.subplots(1, 3, figsize=(15, 4))
 
     axes[0].plot(log.epoch, log.train_acc, label="train (augmented)")
     axes[0].plot(log.epoch, log.val_acc, label="validation")
@@ -36,7 +41,7 @@ def main():
     axes[2].grid(alpha=0.3)
 
     plt.tight_layout()
-    plt.savefig(args.out, dpi=120)
+    plt.savefig(args.out, dpi=args.dpi)
 
 
 if __name__ == "__main__":

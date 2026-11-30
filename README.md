@@ -41,6 +41,8 @@ CIFAR-10 is downloaded automatically to `data/` on the first run.
 
 Audit score = mean of (1 − share of the 10 nearest CLIP neighbours sharing the label) and (1 − CLIP zero-shot probability of the label, prompt "a photo of a {class}."). Near-duplicates: nearest train image for every test image by CLIP cosine similarity, plus pixel mean absolute difference.
 
+| Overview of all approaches | `python src/plot_overview.py` | `results/overview_all_approaches.png`, `results/overview_table.csv` |
+
 CIFAR-10N labels are downloaded from the authors' repository (`UCSC-REAL/cifar-10-100n`, `CIFAR-10_human.pt`) into `data/` on first use; their `clean_label` is checked against torchvision labels. Validation uses the same human label set as training for the noisy-validation columns.
 
 Filtering drops the known noise fraction (40% for sym, 20% for asym) with the largest cross-entropy w.r.t. the given label at the chosen epoch of a CE source run; retraining reuses the source run's noisy labels, only the model seed changes. Precision/recall of dropped examples and ROC AUC of the loss as a noise detector are computed against the true noise mask.
@@ -91,6 +93,7 @@ src/audit.py         kNN/CLIP label audit, detector evaluation, near-duplicates
 src/make_review_page.py  self-contained HTML page for manual review
 src/summarize_review.py  manual review results
 scripts/stage6_retrain.sh  retraining on CLIP-cleaned labels
+src/plot_overview.py final comparison of all approaches
 src/look_at_data.py  dataset overview figure
 src/benchmark.py     speed check
 results/             figures and run logs

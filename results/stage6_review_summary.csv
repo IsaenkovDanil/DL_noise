@@ -1,0 +1,6 @@
+part,label wrong,label correct,ambiguous,band,pairs_in_band,checked,share_duplicates,estimated_duplicates,label_conflicts_in_checked_dups
+labels,12.0,22.0,16.0,,,,,,
+duplicates,,,,0.99-1.0,60.0,12.0,0.9166666666666666,55.0,1.0
+duplicates,,,,0.985-0.99,113.0,12.0,0.5,56.5,0.0
+duplicates,,,,0.98-0.985,264.0,12.0,0.25,66.0,0.0
+duplicates,,,,0.975-0.98,439.0,12.0,0.16666666666666666,73.16666666666666,0.0
